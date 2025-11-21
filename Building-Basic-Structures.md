@@ -18,7 +18,7 @@ A useful tip for saving the bounds of your structure is to pick a block that you
 Once you've saved your structure, it'll be saved in the same directory as your `screenshots/` folder, under `structures/`.
 
 
-### Adding your structure to your mod
+## Adding your structure to your mod
 Now that you have your structure .nbt, you must define how it spawns in your mod. You'll want some location to load in these structures (Note that this loads on servers, so it should _not_ be done where you load models/textures). Your loading should look something like this:
 
 ```java
