@@ -2,6 +2,9 @@ Want to make new additions to the randomly generated NBTStructureLib structures 
 
 Don't fret, you can now take advantage of the new StructurePack format (similar to resourcepacks, but server friendly)!
 
+## Installing a StructurePack
+Place the structure pack folder/`.zip` into `.minecraft/structurepacks/`, if that folder doesn't exist, either launch the game once or create it yourself.
+
 ## Creating a new StructurePack
 To be a valid structure pack, it must be either a `.zip` or a folder with a `pack.mcmeta` file at the root. At the moment this pack file is simply a marker and can be left empty.
 
