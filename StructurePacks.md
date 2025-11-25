@@ -52,8 +52,8 @@ These `.mcmeta` files are JSON formatted, and allow for configuring pretty much 
 |`dimensions`|`Array[Int]`|A list of dimension IDs to spawn in|`"dimensions": [23, 24, 25]`|
 |`spawnWeight`|`Float`|How common this structure is, relative to others|`"spawnWeight": 16`|
 |`heightOffset`|`Float`|The relative Y-level of the base of the structure (negative sinks into terrain)|`"heightOffset": -1`|
-|`minHeight`|`Float`|The minimum Y-level will structure will build at, doesn't affect spawning|`"minHeight": 63`|
-|`maxHeight`|`Float`|The maximum Y-level will structure will build at, doesn't affect spawning|`"maxHeight": 96`|
+|`minHeight`|`Float`|Clamps the minimum Y-height that the structure generates at (eg. a boat that should sit on the surface of the water)|`"minHeight": 63`|
+|`maxHeight`|`Float`|Clamps the maximum Y-height that the structure generates at(eg. a submarine that must always spawn under the water)|`"maxHeight": 96`|
 |`conformToTerrain`|`Boolean`|Should the individual columns of this structure move to fit the terrain shape|`"conformToTerrain": true`|
 |`canSpawn`|`Object`|Options for defining what biomes this structure should spawn in|`"canSpawn": { "types": ["COLD"] }`|
 
