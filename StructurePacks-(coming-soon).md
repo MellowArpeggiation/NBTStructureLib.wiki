@@ -46,14 +46,79 @@ These `.mcmeta` files are JSON formatted, and allow for configuring pretty much 
 ### Configuration options
 |Property Name|Type|Description|Example|
 |---|---|---|---|
+|`dimensions`|`Array[Int]`|A list of dimension IDs to spawn in|`"dimensions": [23, 24, 25]`|
 |`spawnWeight`|`Float`|How common this structure is, relative to others|`"spawnWeight": 16`|
-|   |   |   |   |
-|   |   |   |   |
+|`heightOffset`|`Float`|The relative Y-level of the base of the structure (negative sinks into terrain)|`"heightOffset": -1`|
+|`minHeight`|`Float`|The minimum Y-level will structure will build at, doesn't affect spawning|`"minHeight": 63`|
+|`maxHeight`|`Float`|The maximum Y-level will structure will build at, doesn't affect spawning|`"maxHeight": 96`|
+|`conformToTerrain`|`Boolean`|Should the individual columns of this structure move to fit the terrain shape|`"conformToTerrain": true`|
+|`canSpawn`|`Object`|Options for defining what biomes this structure should spawn in|`"canSpawn": { "types": ["COLD"] }`|
 
-### Using Conditions
+### `canSpawn` options
+
+|Property Name|Type|Description|Example|
+|---|---|---|---|
+|`types`|`Array[String]`|A list of `BiomeDictionary.Type`s to spawn in|`"types": ["COLD"]`|
+|`rootHeight`|`Condition`|The biome average height level to spawn in|`"rootHeight": { "gt": 0.2" }`|
+|`heightVariation`|`Condition`|The biome "hilly-ness" to spawn in|`"heightVariation": { "lt": 0.0" }`|
+|`temperature`|`Condition`|The biome temperature to spawn in|`"temperature": { "lte": 0.0" }`|
+|`rainfall`|`Condition`|The biome rainfall amount to spawn in|`"rainfall": { "gte": -0.5" }`|
+
+### Using `Condition`s
 Conditions are JSON objects that allow for defining comparison operations against commonly used biome float fields, like biome height, rainfall, etc.
 |Property Name|Type|Description|Example|
 |---|---|---|---|
 |`gt`|`Float`|Will evaluate to true if the biome value is greater than specified|`"gt": 0.1`|
-|   |   |   |   |
-|   |   |   |   |
+|`lt`|`Float`|Will evaluate to true if the biome value is less than specified|`"lt": -0.1`|
+|`gte`|`Float`|Will evaluate to true if the biome value is greater than or equal specified|`"gte": 0.0`|
+|`lte`|`Float`|Will evaluate to true if the biome value is less than or equal specified|`"lte": 0.0`|
+|`eq`|`Float`|Will evaluate to true if the biome value is exactly equal specified (you generally don't want to use this)|`"eq": 0.0`|
+
+
+### Vanilla `BiomeDictionary.Type`s
+Vanilla provides a bunch of biome types for mods to register with:
+```java
+    public enum Type
+    {
+        /*Temperature-based tags. Specifying neither implies a biome is temperate*/
+        HOT,
+        COLD,
+        /*Tags specifying the amount of vegetation a biome has. Specifying neither implies a biome to have moderate amounts*/
+        SPARSE,
+        DENSE,
+        /*Tags specifying how moist a biome is. Specifying neither implies the biome as having moderate humidity*/
+        WET,
+        DRY,
+        /*Tree-based tags, SAVANNA refers to dry, desert-like trees (Such as Acacia), CONIFEROUS refers to snowy trees (Such as Spruce) and JUNGLE refers to jungle trees.
+         * Specifying no tag implies a biome has temperate trees (Such as Oak)*/
+        SAVANNA,
+        CONIFEROUS,
+        JUNGLE,
+
+        /*Tags specifying the nature of a biome*/
+        SPOOKY,
+        DEAD,
+        LUSH,
+        NETHER,
+        END,
+        MUSHROOM,
+        MAGICAL,
+
+        OCEAN,
+        RIVER,
+        /**A general tag for all water-based biomes. Shown as present if OCEAN or RIVER are.**/
+        WATER(OCEAN, RIVER),
+
+        /*Generic types which a biome can be*/
+        MESA,
+        FOREST,
+        PLAINS,
+        MOUNTAIN,
+        HILLS,
+        SWAMP,
+        SANDY,
+        SNOWY,
+        WASTELAND,
+        BEACH,
+    }
+```
